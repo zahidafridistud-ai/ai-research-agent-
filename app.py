@@ -18,7 +18,7 @@ st.write("Enter a topic. The agent searches the web and writes a report.")
 def get_api_key() -> str:
     """Read the Google AI Studio key from Streamlit secrets."""
     try:
-        return st.secrets["GEMINI_API_KEY"]
+        return st.secrets["AQ.Ab8RN6KtZMqq5HpBZuIxprPjgDOKLvNocmcm5q9FkTSq9z1YCQ"]
     except (KeyError, FileNotFoundError):
         return ""
 
