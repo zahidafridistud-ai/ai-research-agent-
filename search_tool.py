@@ -5,7 +5,7 @@ from ddgs import DDGS
 
 MAX_SEARCHES = 3      # searches allowed per report
 MAX_RESULTS = 5       # results returned per search
-SNIPPET_LENGTH = 300  # characters kept from each result (saves Groq tokens)
+SNIPPET_LENGTH = 300  # characters kept from each result (saves tokens)
 
 
 def create_search_tool(sources: dict):
