@@ -25,7 +25,7 @@ def get_api_key() -> str:
 
 api_key = get_api_key()
 if not api_key:
-    st.error('Gemini API key missing. Add GEMINI_API_KEY = "your-key" in your app\'s Secrets.')
+    st.error('Gemini API key missing. Add GEMINI_API_KEY = "AQ.Ab8RN6KtZMqq5HpBZuIxprPjgDOKLvNocmcm5q9FkTSq9z1YCQ" in your app\'s Secrets.')
     st.stop()
 
 with st.form("research_form"):
