@@ -16,16 +16,16 @@ st.write("Enter a topic. The agent searches the web and writes a report.")
 
 
 def get_api_key() -> str:
-    """Read the Groq key from Streamlit secrets."""
+    """Read the Google AI Studio key from Streamlit secrets."""
     try:
-        return st.secrets["GROQ_API_KEY"]
+        return st.secrets["GEMINI_API_KEY"]
     except (KeyError, FileNotFoundError):
         return ""
 
 
 api_key = get_api_key()
 if not api_key:
-    st.error('Groq API key missing. Add GROQ_API_KEY = "your-key" in your app\'s Secrets.')
+    st.error('Gemini API key missing. Add GEMINI_API_KEY = "your-key" in your app\'s Secrets.')
     st.stop()
 
 with st.form("research_form"):
@@ -48,8 +48,8 @@ if submitted:
                 st.session_state["sources"] = sources
             except Exception as error:
                 st.session_state.pop("report", None)
-                if "rate limit" in str(error).lower() or "ratelimit" in str(error).lower():
-                    st.error("Groq's free limit was reached. Wait a minute and try again.")
+                if "429" in str(error) or "RESOURCE_EXHAUSTED" in str(error):
+                    st.error("Google's free limit was reached. Wait a minute and try again.")
                 else:
                     st.error(f"Something went wrong: {error}")
 
