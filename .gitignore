@@ -1,0 +1,4 @@
+# Never upload secret keys to GitHub
+.streamlit/secrets.toml
+.env
+__pycache__/
