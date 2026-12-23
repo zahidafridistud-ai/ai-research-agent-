@@ -15,7 +15,7 @@ def run_research(topic: str, api_key: str):
 
     llm = LLM(
         model=MODEL,
-        api_key=api_key,
+        api_key=AQ.Ab8RN6KtZMqq5HpBZuIxprPjgDOKLvNocmcm5q9FkTSq9z1YCQ,
         max_output_tokens=8000,  # maximum length of each answer
     )
 
