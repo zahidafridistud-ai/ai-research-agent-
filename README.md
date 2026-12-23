@@ -1,8 +1,7 @@
-[README.md](https://github.com/user-attachments/files/36744467/README.md)
 # AI Research Agent
 
 A single CrewAI agent that searches the web with DuckDuckGo and writes a report,
-using the `openai/gpt-oss-120b` model on Groq and a Streamlit web page.
+using the `gemini-3.5-flash-lite` model from Google AI Studio and a Streamlit web page.
 
 ## Files
 | File | What it does |
@@ -13,13 +12,13 @@ using the `openai/gpt-oss-120b` model on Groq and a Streamlit web page.
 | `requirements.txt` | Libraries to install |
 
 ## Deploy on Streamlit Community Cloud
-1. Get a free API key at https://console.groq.com/keys
+1. Get a free API key at https://aistudio.google.com/apikey
 2. Upload these files to a GitHub repository.
 3. At https://share.streamlit.io choose **Create app** and select the repository.
    Set the main file path to `app.py`.
 4. Open **Advanced settings**, choose **Python 3.12**, and paste into Secrets:
 
-       GROQ_API_KEY = "your-key-here"
+       GEMINI_API_KEY = "your-key-here"
 
 5. Click **Deploy**.
 
