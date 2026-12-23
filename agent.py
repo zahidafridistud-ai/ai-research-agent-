@@ -6,7 +6,7 @@ from crewai import LLM, Agent, Crew, Process, Task
 
 from search_tool import create_search_tool
 
-MODEL = "groq/openai/gpt-oss-120b"  # "groq/" tells CrewAI which provider to use
+MODEL = "gemini/gemini-3.5-flash-lite"  # "gemini/" tells CrewAI which provider to use
 
 
 def run_research(topic: str, api_key: str):
@@ -16,9 +16,7 @@ def run_research(topic: str, api_key: str):
     llm = LLM(
         model=MODEL,
         api_key=api_key,
-        temperature=0.3,         # low = more factual, less creative
-        max_tokens=3000,         # maximum length of each answer
-        reasoning_effort="low",  # less "thinking" = fewer tokens used
+        max_output_tokens=8000,  # maximum length of each answer
     )
 
     researcher = Agent(
@@ -31,7 +29,7 @@ def run_research(topic: str, api_key: str):
         tools=[create_search_tool(sources)],
         llm=llm,
         max_iter=6,            # maximum thinking steps
-        max_rpm=8,             # stay under Groq's requests-per-minute limit
+        max_rpm=5,             # go slowly to stay within the free limits
         allow_delegation=False,
         verbose=True,          # show the agent's steps in the logs
     )
